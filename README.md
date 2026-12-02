@@ -19,9 +19,8 @@
 <p align="center">
   <a href="https://github.com/cod4nitish/DropMorph/actions/workflows/ci.yml"><img src="https://github.com/cod4nitish/DropMorph/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/cod4nitish/DropMorph/releases/latest"><img src="https://img.shields.io/github/v/release/cod4nitish/DropMorph?color=0D9488&label=release" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0B6F66" alt="Windows 10 | 11">
-  <img src="https://img.shields.io/badge/macOS-14%2B-FF6B35" alt="macOS 14+">
-  <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM64-FF6B35" alt="Linux x64 | ARM64">
+  <img src="https://img.shields.io/badge/platforms-Windows%2010%2B%20%7C%20macOS%2014%2B%20%7C%20Linux-0B6F66" alt="Windows 10+ | macOS 14+ | Linux">
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0D9488" alt="MIT license"></a>
 </p>
 
@@ -40,6 +39,7 @@
 
 ## Download
 
+<!-- TODO: CHANGELOG.md already has a 1.12.1 section; update the version and download links below once 1.12.1 is published on the Releases page. -->
 Version 1.12.0. Pick your system and click to download; the buttons link straight to the files.
 
 <table>
@@ -209,6 +209,18 @@ dotnet run --project src/DropMorph.App
 dotnet test
 ```
 
+**Tech stack**: C# on .NET 10 (SDK pinned in `global.json`), Avalonia UI with the Fluent theme, CommunityToolkit.Mvvm,
+xUnit v3 with Avalonia.Headless for UI tests.
+
+| Project | Purpose |
+|---|---|
+| `src/DropMorph.Core` | Job queue, route planner (multi-step conversions), format registry, presets |
+| `src/DropMorph.Engines` | Converters: built-in libraries, bundled tools and optional engines (pinned in `engines.json`) |
+| `src/DropMorph.App` | Desktop app (Avalonia): gesture detection, donut menu, settings pages |
+| `src/DropMorph.Cli` | The `dropmorph` command |
+| `src/DropMorph.Platform.Windows` / `.MacOS` / `.Linux` | OS integration per platform |
+| `tests/` | One test project per area (Core, Engines, App, Cli, Platform) |
+| `installer/`, `build/` | Windows Setup, macOS and Linux packages, build and engine scripts |
 [Architecture](docs/ARCHITECTURE.md) · [Engines](docs/ENGINES.md) · [macOS](docs/MACOS.md) · [Linux](docs/LINUX.md) · [Adding a converter](docs/ADDING-A-CONVERTER.md) ·
 [Adding a language](docs/ADDING-A-LANGUAGE.md) · [Contributing](CONTRIBUTING.md)
 
@@ -224,6 +236,12 @@ It connects to the internet only:
 - when you click a link, which opens your web browser.
 
 <!-- sponsors: src/DropMorph.App/Assets/Sponsors/sponsors.json -->
+
+## Contributing
+
+Bug reports, format requests and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; the
+[Adding a converter](docs/ADDING-A-CONVERTER.md) and [Adding a language](docs/ADDING-A-LANGUAGE.md) guides cover
+the most common changes.
 
 ## License
 
